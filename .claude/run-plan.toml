@@ -1,0 +1,6 @@
+tools = ["shellcheck"]
+notification_example = "step 3: pick the token report's fields"
+
+[[gates]]
+name = "tests"
+run = "scripts/test.sh"
