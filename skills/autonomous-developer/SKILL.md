@@ -15,7 +15,7 @@ The trade-off for that autonomy is: you must stay focused on implementing the pl
 
 ## Worktree
 Each plan is built in its own worktree, `.claude/worktrees/<run id>` on branch `worktree-<run id>`, never with a step suffix. The run id is `run_id` in the repo's `.claude/run-plan.toml`, where `{id}` is the plan folder's name and `{group}` the folder above it; it is `{id}` when the file or the key is absent. Set the worktree up before any other work:
-- **Step 1:** create it with `EnterWorktree` and `name: "<run id>"`, then run the config's `[[setup]]` commands in it, in order. If it already exists, ask the user whether to continue in it.
+- **Step 1:** create it from the config's `base` (`main` when absent), as `run_plan.sh` does: fetch the base first when it is a remote-tracking branch (`git fetch origin main` for `origin/main`), then `git worktree add --no-track -b worktree-<run id> .claude/worktrees/<run id> <base>` from the main checkout, and enter it with `EnterWorktree` and that `path`. `EnterWorktree`'s `name` starts from the default branch whatever the base, so it is never used. Then run the config's `[[setup]]` commands in it, in order. If it already exists, ask the user whether to continue in it.
 - **Later steps:** continue in that worktree. Enter it with `EnterWorktree` and `path: ".claude/worktrees/<run id>"`, unless the session is already in it. If it doesn't exist, ask the user; never start a later step in a new worktree or in the main checkout.
 - If the plan's files are missing from the worktree, because they aren't yet on the config's `base` (`main` when absent), read them from the main checkout.
 
